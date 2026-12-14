@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Expiry Alerts - PHARMACARE</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container"><div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2>Medicine Expiry Alerts (30 / 15 / 7 Days &amp; Expired)</h2>
+    <form th:action="@{/inventory/alerts/scan}" method="post"><button type="submit" class="btn btn-primary">Run Expiry Scan Now</button></form>
+  </div>
+  <table><thead><tr><th>Medicine</th><th>Batch</th><th>Expiry Date</th><th>Alert Type</th><th>Alert Date</th><th>Action</th></tr></thead>
+    <tbody><tr th:each="a : ${alerts}">
+      <td th:text="${a.product.name}"></td><td th:text="${a.product.batchNumber}"></td><td th:text="${a.product.expiryDate}"></td>
+      <td><span class="badge badge-danger" th:text="${a.alertType}"></span></td><td th:text="${a.alertDate}"></td>
+      <td><form th:action="@{/inventory/alerts/{id}/dismiss(id=${a.id})}" method="post"><button type="submit" class="btn btn-secondary">Dismiss</button></form></td>
+    </tr></tbody>
+  </table>
+</div></div></body></html>

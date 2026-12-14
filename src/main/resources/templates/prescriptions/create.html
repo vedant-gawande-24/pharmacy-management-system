@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Create Prescription - PHARMACARE</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container"><div class="card">
+  <h2>Submit New Prescription</h2>
+  <form th:action="@{/prescriptions/save}" th:object="${prescriptionDto}" method="post" class="form-grid">
+    <div><label>Patient Name</label><input type="text" th:field="*{patientName}" required></div>
+    <div><label>Patient Age</label><input type="number" th:field="*{patientAge}" min="0"></div>
+    <div><label>Gender</label><select th:field="*{gender}"><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
+    <div><label>Authorizing Doctor</label><input type="text" th:field="*{doctorName}" required></div>
+    <div><label>Registered Customer (Optional)</label><select th:field="*{patientId}"><option value="">-- Walk-in --</option><option th:each="c : ${customers}" th:value="${c.id}" th:text="${c.fullName}"></option></select></div>
+    <div style="grid-column:1/-1;"><label>Medications &amp; Dosage</label><textarea th:field="*{medications}" rows="3" required></textarea></div>
+    <div style="grid-column:1/-1;"><label>Instructions</label><textarea th:field="*{instructions}" rows="2"></textarea></div>
+    <div><button type="submit" class="btn btn-primary">Submit Prescription</button></div>
+  </form>
+</div></div></body></html>

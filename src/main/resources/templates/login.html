@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In - PHARMACARE</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div class="container" style="max-width:440px; margin-top:4rem;">
+  <div class="card">
+    <h2>Sign In to PHARMACARE</h2>
+    <p th:if="${param.error}" style="color:var(--danger);">Invalid email or password.</p>
+    <p th:if="${param.registered}" style="color:var(--success);">Registration successful. Please sign in.</p>
+    <form th:action="@{/login}" method="post">
+      <div style="margin-bottom:0.85rem;"><label>Email</label><input type="email" name="email" required></div>
+      <div style="margin-bottom:1rem;"><label>Password</label><input type="password" name="password" required></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+    </form>
+    <p style="margin-top:1rem; font-size:0.9rem;">New user? <a th:href="@{/register}">Create an account</a></p>
+  </div>
+</div>
+</body></html>

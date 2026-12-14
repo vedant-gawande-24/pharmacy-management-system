@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Inventory Control - PHARMACARE</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container">
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2>Stock Control & Valuation ($<span th:text="${valuation}">0.00</span>)</h2>
+      <div><a th:href="@{/inventory/transactions}" class="btn btn-secondary">Transaction Log</a>
+           <a th:href="@{/inventory/alerts}" class="btn btn-primary">Expiry Alerts</a></div>
+    </div>
+    <form th:action="@{/inventory/adjust}" th:object="${txDto}" method="post" class="form-grid" style="margin-top:1rem;">
+      <div><label>Product</label><select th:field="*{productId}"><option th:each="p : ${products}" th:value="${p.id}" th:text="${p.name + ' (Stock: ' + p.quantity + ')'}"></option></select></div>
+      <div><label>Movement Type</label><select th:field="*{transactionType}"><option value="ADJUSTMENT">Stock In / Adjustment</option><option value="EXPIRED_WRITE_OFF">Expired Write-Off</option></select></div>
+      <div><label>Quantity</label><input type="number" th:field="*{quantity}" min="1" required></div>
+      <div><label>Notes</label><input type="text" th:field="*{notes}" placeholder="Reason for adjustment"></div>
+      <div><button type="submit" class="btn btn-primary">Record Movement</button></div>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Low Stock Reorder List</h3>
+    <table><thead><tr><th>Medicine</th><th>Batch</th><th>Qty</th><th>Reorder Level</th></tr></thead>
+      <tbody><tr th:each="p : ${lowStock}"><td th:text="${p.name}"></td><td th:text="${p.batchNumber}"></td><td th:text="${p.quantity}"></td><td th:text="${p.reorderLevel}"></td></tr></tbody>
+    </table>
+  </div>
+</div></body></html>

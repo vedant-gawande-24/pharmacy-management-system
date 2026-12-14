@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Analytics &amp; Reports - PHARMACARE</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container">
+  <div class="card"><h2>Inventory Valuation &amp; Risk Summary</h2>
+    <p><strong>Total Active Inventory Valuation (Cost Basis):</strong> <span th:text="${currency + valuation}"></span></p>
+    <p><strong>Low Stock Products:</strong> <span th:text="${lowStock.size()}"></span> | <strong>Active Expiry Alerts:</strong> <span th:text="${alerts.size()}"></span></p>
+  </div>
+</div></body></html>

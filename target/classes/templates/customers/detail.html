@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Customer Profile - PHARMACARE</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container"><div class="card">
+  <h2 th:text="${customer.fullName}">Customer</h2>
+  <p><strong>Email:</strong> <span th:text="${customer.email}"></span> | <strong>Phone:</strong> <span th:text="${customer.phone}"></span></p>
+  <p><strong>Address:</strong> <span th:text="${customer.address}"></span> | <strong>Loyalty Points:</strong> <span th:text="${customer.loyaltyPoints}"></span></p>
+  <h3>Prescription History</h3>
+  <table><thead><tr><th>ID</th><th>Doctor</th><th>Date</th><th>Medications</th><th>Status</th></tr></thead>
+    <tbody><tr th:each="rx : ${prescriptions}">
+      <td th:text="${'RX-' + rx.id}"></td><td th:text="${rx.doctorName}"></td><td th:text="${rx.prescriptionDate}"></td>
+      <td th:text="${rx.medications}"></td><td th:text="${rx.status.label}"></td>
+    </tr></tbody>
+  </table>
+</div></div></body></html>

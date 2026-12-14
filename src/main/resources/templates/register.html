@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register - PHARMACARE</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div class="container" style="max-width:480px; margin-top:3rem;">
+  <div class="card">
+    <h2>Create PHARMACARE Account</h2>
+    <p th:if="${error}" th:text="${error}" style="color:var(--danger);"></p>
+    <form th:action="@{/register}" method="post">
+      <div style="margin-bottom:0.75rem;"><label>Full Name</label><input type="text" name="name" required></div>
+      <div style="margin-bottom:0.75rem;"><label>Email</label><input type="email" name="email" required></div>
+      <div style="margin-bottom:0.75rem;"><label>Phone</label><input type="text" name="phone"></div>
+      <div style="margin-bottom:0.75rem;"><label>Password</label><input type="password" name="password" required></div>
+      <div style="margin-bottom:1rem;"><label>Role</label>
+        <select name="role"><option value="CUSTOMER">Customer</option><option value="PHARMACIST">Pharmacist</option></select>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Register</button>
+    </form>
+  </div>
+</div>
+</body></html>

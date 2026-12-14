@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Prescription Detail - PHARMACARE</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container"><div class="card">
+  <h2>Prescription RX-<span th:text="${prescription.id}"></span></h2>
+  <p><strong>Patient:</strong> <span th:text="${prescription.patientName}"></span> (<span th:text="${prescription.patientAge}"></span>, <span th:text="${prescription.gender}"></span>)</p>
+  <p><strong>Doctor:</strong> <span th:text="${prescription.doctorName}"></span></p>
+  <p><strong>Date:</strong> <span th:text="${prescription.prescriptionDate}"></span></p>
+  <p><strong>Status:</strong> <span class="badge badge-success" th:text="${prescription.status.label}"></span></p>
+  <p><strong>Medications:</strong> <span th:text="${prescription.medications}"></span></p>
+  <p><strong>Instructions:</strong> <span th:text="${prescription.instructions}"></span></p>
+  <a th:href="@{/prescriptions}" class="btn btn-secondary">Back to Prescriptions</a>
+</div></div></body></html>

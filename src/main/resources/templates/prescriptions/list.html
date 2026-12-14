@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><title>Prescriptions - PHARMACARE</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container"><div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2>Prescriptions</h2><a th:href="@{/prescriptions/create}" class="btn btn-primary">+ Submit Prescription</a>
+  </div>
+  <table><thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Medications</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody><tr th:each="rx : ${prescriptions}">
+      <td th:text="${'RX-' + rx.id}"></td><td th:text="${rx.patientName}"></td><td th:text="${rx.doctorName}"></td>
+      <td th:text="${rx.prescriptionDate}"></td><td th:text="${rx.medications}"></td>
+      <td><span class="badge badge-warn" th:text="${rx.status.label}"></span></td>
+      <td><a th:href="@{/prescriptions/{id}(id=${rx.id})}">View</a>
+          <span sec:authorize="hasAnyRole('ADMIN','PHARMACIST')"> | <a th:href="@{/prescriptions/fill/{id}(id=${rx.id})}">Fill</a></span></td>
+    </tr></tbody>
+  </table>
+</div></div></body></html>

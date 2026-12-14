@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Invoice - PHARMACARE</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container"><div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2>Invoice <span th:text="${sale.invoiceNumber}"></span></h2>
+    <a th:href="@{/sales/{id}/invoice/pdf(id=${sale.id})}" class="btn btn-primary">Download PDF Invoice</a>
+  </div>
+  <p><strong>Customer:</strong> <span th:text="${sale.customerName}"></span> | <strong>Date:</strong> <span th:text="${sale.saleDate}"></span> | <strong>Payment:</strong> <span th:text="${sale.paymentMethod}"></span></p>
+  <table><thead><tr><th>Medicine</th><th>Batch</th><th>Qty</th><th>Unit Price</th><th>Total</th></tr></thead>
+    <tbody><tr th:each="i : ${sale.items}">
+      <td th:text="${i.product.name}"></td><td th:text="${i.batchNumber}"></td><td th:text="${i.quantity}"></td>
+      <td th:text="${currency + i.unitPrice}"></td><td th:text="${currency + i.totalPrice}"></td>
+    </tr></tbody>
+  </table>
+  <p style="text-align:right; margin-top:1rem;">
+    Subtotal: <strong th:text="${currency + sale.totalAmount}"></strong> |
+    Discount: <strong th:text="${currency + sale.discount}"></strong> |
+    Tax: <strong th:text="${currency + sale.tax}"></strong> |
+    Grand Total: <strong th:text="${currency + sale.grandTotal}"></strong>
+  </p>
+</div></div></body></html>

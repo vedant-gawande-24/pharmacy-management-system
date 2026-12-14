@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products - PHARMACARE</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container">
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+      <h2>Medicine Inventory</h2>
+      <a th:href="@{/products/add}" class="btn btn-primary" sec:authorize="hasAnyRole('ADMIN','PHARMACIST')">+ Add Medicine</a>
+    </div>
+    <form th:action="@{/products}" method="get" class="form-grid" style="margin:1rem 0;">
+      <input type="text" name="search" th:value="${search}" placeholder="Search by brand or generic name...">
+      <select name="categoryId"><option value="">All Categories</option>
+        <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}" th:selected="${c.id == selectedCategoryId}"></option>
+      </select>
+      <button type="submit" class="btn btn-secondary">Filter</button>
+    </form>
+    <table>
+      <thead><tr><th>Name</th><th>Generic</th><th>Batch</th><th>Expiry</th><th>Qty</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+      <tr th:each="p : ${products}">
+        <td><a th:href="@{/products/{id}(id=${p.id})}" th:text="${p.name}"></a></td>
+        <td th:text="${p.genericName}"></td>
+        <td th:text="${p.batchNumber}"></td>
+        <td th:text="${p.expiryDate}"></td>
+        <td th:text="${p.quantity}"></td>
+        <td th:text="${'$' + p.sellingPrice}"></td>
+        <td><span class="badge" th:text="${p.inventoryStatus.label}"
+            th:classappend="${p.inventoryStatus.name() == 'IN_STOCK' ? ' badge-success' : (p.inventoryStatus.name() == 'LOW_STOCK' ? ' badge-warn' : ' badge-danger')}"></span></td>
+        <td sec:authorize="hasAnyRole('ADMIN','PHARMACIST')"><a th:href="@{/products/edit/{id}(id=${p.id})}">Edit</a></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body></html>

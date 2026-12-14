@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Categories - PHARMACARE</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container"><div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2>Medicine Categories</h2><a th:href="@{/categories/new}" class="btn btn-primary">+ New Category</a>
+  </div>
+  <table><thead><tr><th>Name</th><th>Description</th><th>Active</th></tr></thead>
+    <tbody><tr th:each="c : ${categories}"><td th:text="${c.name}"></td><td th:text="${c.description}"></td><td th:text="${c.active}"></td></tr></tbody>
+  </table>
+</div></div></body></html>

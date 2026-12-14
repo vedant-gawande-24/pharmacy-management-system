@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Fill Prescription - PHARMACARE</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container"><div class="card">
+  <h2>Verify &amp; Fill Prescription RX-<span th:text="${prescription.id}"></span></h2>
+  <p><strong>Patient:</strong> <span th:text="${prescription.patientName}"></span> | <strong>Doctor:</strong> <span th:text="${prescription.doctorName}"></span></p>
+  <p><strong>Prescribed:</strong> <span th:text="${prescription.medications}"></span></p>
+  <form th:action="@{/prescriptions/fill/{id}(id=${prescription.id})}" method="post" class="form-grid">
+    <div><label>Dispense Medicine</label><select name="productId"><option th:each="p : ${products}" th:value="${p.id}" th:text="${p.name + ' (Qty: ' + p.quantity + ')'}"></option></select></div>
+    <div><label>Dispense Quantity</label><input type="number" name="quantity" min="1" value="1"></div>
+    <div><label>Updated Status</label><select name="status"><option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}"></option></select></div>
+    <div><label>Pharmacist Notes</label><input type="text" name="notes"></div>
+    <div><button type="submit" class="btn btn-primary">Confirm Dispense</button></div>
+  </form>
+</div></div></body></html>

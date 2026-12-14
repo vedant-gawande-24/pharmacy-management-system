@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - PHARMACARE</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container">
+  <h2>Pharmacy Operations Dashboard</h2>
+  <div class="grid-4">
+    <div class="kpi-card"><div class="kpi-label">Total Medicines</div><div class="kpi-value" th:text="${totalProducts}">0</div></div>
+    <div class="kpi-card"><div class="kpi-label">Low Stock Alerts</div><div class="kpi-value" th:text="${lowStockCount}">0</div></div>
+    <div class="kpi-card"><div class="kpi-label">Active Expiry Alerts</div><div class="kpi-value" th:text="${activeAlertsCount}">0</div></div>
+    <div class="kpi-card"><div class="kpi-label">Today's Revenue</div><div class="kpi-value" th:text="${currency + todayRevenue}">$0.00</div></div>
+  </div>
+  <div class="card">
+    <h3>Recent Sales</h3>
+    <table><thead><tr><th>Invoice</th><th>Customer</th><th>Payment</th><th>Grand Total</th><th>Action</th></tr></thead>
+      <tbody><tr th:each="s : ${recentSales}">
+        <td th:text="${s.invoiceNumber}"></td><td th:text="${s.customerName}"></td><td th:text="${s.paymentMethod}"></td>
+        <td th:text="${currency + s.grandTotal}"></td>
+        <td><a th:href="@{/sales/invoice/{id}(id=${s.id})}">View Invoice</a></td>
+      </tr></tbody>
+    </table>
+  </div>
+</div>
+</body></html>

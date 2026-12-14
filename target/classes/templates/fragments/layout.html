@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="navbar" class="navbar">
+  <div class="brand"><a th:href="@{/dashboard}">PHARMACARE</a></div>
+  <div>
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/products}">Products</a>
+    <a th:href="@{/categories}" sec:authorize="hasAnyRole('ADMIN','PHARMACIST')">Categories</a>
+    <a th:href="@{/inventory}" sec:authorize="hasAnyRole('ADMIN','PHARMACIST')">Inventory</a>
+    <a th:href="@{/inventory/alerts}" sec:authorize="hasAnyRole('ADMIN','PHARMACIST')">Expiry Alerts</a>
+    <a th:href="@{/prescriptions}">Prescriptions</a>
+    <a th:href="@{/sales/pos}" sec:authorize="hasAnyRole('ADMIN','PHARMACIST')">POS</a>
+    <a th:href="@{/sales/history}" sec:authorize="hasAnyRole('ADMIN','PHARMACIST')">Sales</a>
+    <a th:href="@{/suppliers}" sec:authorize="hasAnyRole('ADMIN','PHARMACIST')">Suppliers</a>
+    <a th:href="@{/purchases}" sec:authorize="hasAnyRole('ADMIN','PHARMACIST')">Purchases</a>
+    <a th:href="@{/customers}">Customers</a>
+    <a th:href="@{/admin/reports}" sec:authorize="hasRole('ADMIN')">Admin</a>
+    <form th:action="@{/logout}" method="post" style="display:inline;">
+      <button type="submit" class="btn btn-secondary" style="padding:0.3rem 0.65rem;">Logout</button>
+    </form>
+  </div>
+</nav>
+</body>
+</html>

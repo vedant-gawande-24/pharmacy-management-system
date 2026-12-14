@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Sales History - PHARMACARE</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container"><div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2>Sales History</h2><a th:href="@{/sales/pos}" class="btn btn-primary">+ New POS Sale</a>
+  </div>
+  <table><thead><tr><th>Invoice #</th><th>Date</th><th>Customer</th><th>Payment</th><th>Grand Total</th><th>PDF</th></tr></thead>
+    <tbody><tr th:each="s : ${sales}">
+      <td><a th:href="@{/sales/invoice/{id}(id=${s.id})}" th:text="${s.invoiceNumber}"></a></td>
+      <td th:text="${s.saleDate}"></td><td th:text="${s.customerName}"></td><td th:text="${s.paymentMethod}"></td>
+      <td th:text="${currency + s.grandTotal}"></td>
+      <td><a th:href="@{/sales/{id}/invoice/pdf(id=${s.id})}">Download PDF</a></td>
+    </tr></tbody>
+  </table>
+</div></div></body></html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Admin Dashboard - PHARMACARE</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container">
+  <h2>Admin Control Panel</h2>
+  <div class="grid-4">
+    <div class="kpi-card"><div class="kpi-label">Registered Users</div><div class="kpi-value" th:text="${usersCount}">0</div></div>
+    <div class="kpi-card"><div class="kpi-label">Inventory Valuation</div><div class="kpi-value" th:text="${currency + valuation}">$0</div></div>
+    <div class="kpi-card"><div class="kpi-label">Today's Revenue</div><div class="kpi-value" th:text="${currency + todayRevenue}">$0</div></div>
+    <div class="kpi-card"><div class="kpi-label">Active Expiry Alerts</div><div class="kpi-value" th:text="${alertsCount}">0</div></div>
+  </div>
+  <a th:href="@{/admin/users}" class="btn btn-primary">Manage Users</a>
+  <a th:href="@{/admin/reports}" class="btn btn-secondary">View Reports</a>
+</div></body></html>

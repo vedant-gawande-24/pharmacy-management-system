@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHARMACARE - Pharmacy Management System</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div class="navbar"><div class="brand">PHARMACARE (JV-HC-003)</div>
+  <div><a th:href="@{/login}">Sign In</a><a th:href="@{/register}">Register</a></div>
+</div>
+<div class="container">
+  <div class="card" style="text-align:center; padding:3rem 1.5rem;">
+    <h1>PHARMACARE Pharmacy Management Platform</h1>
+    <p style="color:var(--muted); max-width:680px; margin:0.75rem auto 1.5rem;">
+      Full-stack Spring Boot, Hibernate/JPA, Spring Security, Thymeleaf, and MySQL platform for batch-level inventory control,
+      prescription dispensing, POS billing with PDF invoicing, supplier purchase orders, and 30/15/7-day expiry alerts.
+    </p>
+    <a th:href="@{/login}" class="btn btn-primary">Sign In to Dashboard</a>
+    <a th:href="@{/register}" class="btn btn-secondary" style="margin-left:0.5rem;">Create Account</a>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Category Form - PHARMACARE</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container"><div class="card">
+  <h2>Add Category</h2>
+  <form th:action="@{/categories/save}" th:object="${category}" method="post" class="form-grid">
+    <div><label>Name</label><input type="text" th:field="*{name}" required></div>
+    <div><label>Description</label><input type="text" th:field="*{description}"></div>
+    <div><button type="submit" class="btn btn-primary">Save Category</button></div>
+  </form>
+</div></div></body></html>

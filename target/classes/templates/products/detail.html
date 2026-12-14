@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Medicine Detail - PHARMACARE</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container"><div class="card">
+  <h2 th:text="${product.name}">Medicine</h2>
+  <p><strong>Generic Name:</strong> <span th:text="${product.genericName}"></span></p>
+  <p><strong>Batch Number:</strong> <span th:text="${product.batchNumber}"></span></p>
+  <p><strong>Expiry Date:</strong> <span th:text="${product.expiryDate}"></span></p>
+  <p><strong>Stock Quantity:</strong> <span th:text="${product.quantity}"></span> (Reorder Level: <span th:text="${product.reorderLevel}"></span>)</p>
+  <p><strong>Selling Price:</strong> $<span th:text="${product.sellingPrice}"></span></p>
+  <p><strong>Status:</strong> <span th:text="${product.inventoryStatus.label}"></span></p>
+  <p th:text="${product.description}"></p>
+  <a th:href="@{/products}" class="btn btn-secondary">Back to Products</a>
+</div></div></body></html>

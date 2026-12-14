@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POS Billing - PHARMACARE</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+<script th:src="@{/js/app.js}" defer></script></head>
+<body><div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container"><div class="card">
+  <h2>Point of Sale (POS) Billing</h2>
+  <form th:action="@{/sales/checkout}" th:object="${saleDto}" method="post">
+    <div class="form-grid" style="margin-bottom:1rem;">
+      <div><label>Customer Name</label><input type="text" th:field="*{customerName}" placeholder="Walk-in Customer" required></div>
+      <div><label>Payment Method</label><select th:field="*{paymentMethod}"><option value="CASH">Cash</option><option value="CARD">Card</option><option value="UPI">UPI / Digital</option></select></div>
+      <div><label>Discount (<span th:text="${currency}">$</span>)</label><input type="number" step="0.01" th:field="*{discount}" value="0"></div>
+    </div>
+    <div id="pos-items">
+      <div class="pos-row form-grid" style="margin-bottom:0.75rem;">
+        <div><label>Medicine</label><select name="productIds"><option th:each="p : ${products}" th:value="${p.id}" th:text="${p.name + ' - ' + currency + p.sellingPrice + ' (Stock: ' + p.quantity + ')'}"></option></select></div>
+        <div><label>Quantity</label><input type="number" name="quantities" min="1" value="1" required></div>
+      </div>
+    </div>
+    <button type="button" class="btn btn-secondary" onclick="addPosRow()">+ Add Line Item</button>
+    <button type="submit" class="btn btn-primary" style="margin-left:0.5rem;">Complete Sale &amp; Generate Invoice</button>
+  </form>
+</div></div></body></html>

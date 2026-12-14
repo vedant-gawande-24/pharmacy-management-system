@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Purchase Orders - PHARMACARE</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container"><div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2>Supplier Purchase Orders</h2><a th:href="@{/purchases/create}" class="btn btn-primary">+ Create Purchase Order</a>
+  </div>
+  <table><thead><tr><th>PO Invoice</th><th>Supplier</th><th>Date</th><th>Total</th><th>Status</th><th>Notes</th></tr></thead>
+    <tbody><tr th:each="p : ${purchases}">
+      <td th:text="${p.invoiceNumber}"></td><td th:text="${p.supplier.name}"></td><td th:text="${p.purchaseDate}"></td>
+      <td th:text="${'$' + p.totalAmount}"></td><td th:text="${p.status}"></td><td th:text="${p.notes}"></td>
+    </tr></tbody>
+  </table>
+</div></div></body></html>

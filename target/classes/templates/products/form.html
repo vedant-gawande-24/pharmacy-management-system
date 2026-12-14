@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Medicine Form')}"></head>
+<body class="bg-slate-50 min-h-screen">
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<main class="max-w-2xl mx-auto p-6">
+    <form th:action="@{/products/save}" th:object="${product}" method="post" class="bg-white p-6 rounded-xl border space-y-4">
+        <h1 class="text-xl font-bold">Medicine Details</h1>
+        <input type="hidden" th:field="*{id}"/>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input th:field="*{name}" required placeholder="Medicine Name" class="px-3 py-2 border rounded-lg text-sm"/>
+            <input th:field="*{genericName}" required placeholder="Generic Salt" class="px-3 py-2 border rounded-lg text-sm"/>
+            <select name="categoryId" class="px-3 py-2 border rounded-lg text-sm bg-white">
+                <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}" th:selected="${product.category != null and product.category.id == c.id}"></option>
+            </select>
+            <select name="supplierId" class="px-3 py-2 border rounded-lg text-sm bg-white">
+                <option th:each="s : ${suppliers}" th:value="${s.id}" th:text="${s.name}" th:selected="${product.supplier != null and product.supplier.id == s.id}"></option>
+            </select>
+            <input th:field="*{batchNumber}" required placeholder="Batch Number" class="px-3 py-2 border rounded-lg text-sm"/>
+            <input th:field="*{expiryDate}" type="date" required class="px-3 py-2 border rounded-lg text-sm"/>
+            <input th:field="*{quantity}" type="number" min="0" required placeholder="Quantity" class="px-3 py-2 border rounded-lg text-sm"/>
+            <input th:field="*{reorderLevel}" type="number" min="1" required placeholder="Reorder Level" class="px-3 py-2 border rounded-lg text-sm"/>
+            <input th:field="*{unitPrice}" type="number" step="0.01" required placeholder="Unit Cost" class="px-3 py-2 border rounded-lg text-sm"/>
+            <input th:field="*{sellingPrice}" type="number" step="0.01" required placeholder="Selling Price" class="px-3 py-2 border rounded-lg text-sm"/>
+        </div>
+        <textarea th:field="*{description}" placeholder="Description" class="w-full px-3 py-2 border rounded-lg text-sm"></textarea>
+        <div class="flex justify-end gap-2">
+            <a th:href="@{/products}" class="px-4 py-2 border rounded-lg text-sm">Cancel</a>
+            <button type="submit" class="px-5 py-2 bg-teal-600 text-white rounded-lg text-sm font-semibold">Save Medicine</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>
