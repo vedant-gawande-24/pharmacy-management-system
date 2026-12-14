@@ -1,6 +1,6 @@
 # PHARMACARE — Pharmacy Management System
 
-A full-stack Java pharmacy management platform built for the **Data Alcott Systems Free Java Full Stack Internship** following every milestone of the official task specification:
+A full-stack Java pharmacy management platform built for the **Data Alcott Systems** following every milestone of the official task specification:
 
 - **Author:** Vedant Subodh Gawande ([GitHub](https://github.com/Vedant-gawande-24) | [LinkedIn](https://www.linkedin.com/in/vedant-gawande-127ba33a2))
 
