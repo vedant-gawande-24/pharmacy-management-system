@@ -1,9 +1,7 @@
-# PHARMACARE — Pharmacy Management System (`JV-HC-003` / `DAS-JV-HC-003`)
+# PHARMACARE — Pharmacy Management System
 
 A full-stack Java pharmacy management platform built for the **Data Alcott Systems Free Java Full Stack Internship** following every milestone of the official task specification:
 
-- **Official Task Specification:** https://www.freeinternships.in/java-full-stack-internship/online-java-internship-free-pharmacy-management-system-jv-hc-003.php
-- **Task ID:** `JV-HC-003` (`DAS-JV-HC-003`)
 - **Author:** Vedant Subodh Gawande ([GitHub](https://github.com/Vedant-gawande-24) | [LinkedIn](https://www.linkedin.com/in/vedant-gawande-127ba33a2))
 
 ## Tech Stack
