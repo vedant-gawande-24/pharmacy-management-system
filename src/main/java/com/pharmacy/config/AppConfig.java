@@ -18,7 +18,7 @@ public class AppConfig {
     @Value("${app.pharmacy.reorder-level:10}")
     private int defaultReorderLevel;
 
-    @Value("${app.pharmacy.alert-recipient:admin@pharmacare.com}")
+    @Value("${app.pharmacy.alert-recipient:}")
     private String alertRecipient;
 
     public double getTaxPercentage() { return taxPercentage; }

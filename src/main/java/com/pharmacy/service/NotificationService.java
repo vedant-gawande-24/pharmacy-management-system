@@ -17,6 +17,10 @@ public class NotificationService {
     }
 
     public void sendEmail(String to, String subject, String body) {
+        if (to == null || to.isBlank()) {
+            log.info("Email skipped: PHARMACY_ALERT_EMAIL is not configured in .env");
+            return;
+        }
         try {
             SimpleMailMessage message = new SimpleMailMessage();
             message.setTo(to);
